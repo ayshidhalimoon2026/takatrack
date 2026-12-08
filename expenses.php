@@ -1,5 +1,6 @@
 <?php
 require 'config.php';
+require_login();
 [$where, $params] = filters($_GET);
 
 $st = db()->prepare("SELECT e.*, c.name AS cat FROM expenses e
@@ -34,7 +35,6 @@ include 'header.php';
     <div><label for="start">From</label><input id="start" type="date" name="start" value="<?= e($_GET['start'] ?? '') ?>"></div>
     <div><label for="end">To</label><input id="end" type="date" name="end" value="<?= e($_GET['end'] ?? '') ?>"></div>
     <div class="end"><button>Filter</button></div>
-    <div class="end"><a class="btn alt" href="export.php?<?= e(http_build_query($_GET)) ?>">Download CSV</a></div>
   </div></form>
 </section>
 

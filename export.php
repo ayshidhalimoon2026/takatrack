@@ -1,5 +1,6 @@
 <?php
 require 'config.php';
+require_login();
 [$where, $params] = filters($_GET);
 $st = db()->prepare("SELECT e.spent_on, e.title, c.name, e.amount, e.note FROM expenses e
     JOIN categories c ON c.id = e.category_id WHERE $where ORDER BY e.spent_on");

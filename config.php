@@ -24,6 +24,44 @@ function db(): PDO {
 
 function e(?string $s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); } // XSS defence
 
+function ensure_auth_schema(): void {
+    db()->exec("CREATE TABLE IF NOT EXISTS users (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        email VARCHAR(191) NOT NULL UNIQUE,
+        password VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB");
+    $email = 'ayshi.dhali.cse@ulab.edu.bd';
+    $st = db()->prepare('SELECT 1 FROM users WHERE email = ?');
+    $st->execute([$email]);
+    if (!$st->fetchColumn()) {
+        $st = db()->prepare('UPDATE users SET email = ? WHERE email = ?');
+        $st->execute([$email, 'admin@takatrack.com']);
+    }
+    $st = db()->prepare('UPDATE users SET password = ? WHERE email = ? AND password = ?');
+    $st->execute([
+        '$2y$10$v8909L6Wl8fDh.ByBlT1LunAinv1DIlYAANCOzkaX6CqpOIwKAwvC',
+        $email,
+        '$2y$10$WmKJrKI/b5NKVZUD0WhMue6JAlvt1Ch2mufxVwWtDkDL.wlfzqN6G'
+    ]);
+    $st = db()->prepare('INSERT IGNORE INTO users(name, email, password) VALUES(?, ?, ?)');
+    $st->execute(['Demo User', $email, '$2y$10$v8909L6Wl8fDh.ByBlT1LunAinv1DIlYAANCOzkaX6CqpOIwKAwvC']);
+}
+
+function require_login(): void {
+    ensure_auth_schema();
+    if (empty($_SESSION['user'])) {
+        $_SESSION['redirect_after_login'] = $_SERVER['REQUEST_URI'] ?? 'index.php';
+        header('Location: login.php');
+        exit;
+    }
+}
+
+function current_user(): ?array {
+    return $_SESSION['user'] ?? null;
+}
+
 function csrf_token(): string {
     return $_SESSION['t'] ??= bin2hex(random_bytes(16));
 }

@@ -1,5 +1,6 @@
 <?php
 require 'config.php';
+require_login();
 $all  = db()->query('SELECT COALESCE(SUM(amount),0) s, COUNT(*) n, COALESCE(AVG(amount),0) a FROM expenses')->fetch();
 $mon  = db()->query("SELECT COALESCE(SUM(amount),0) FROM expenses WHERE spent_on >= DATE_FORMAT(CURDATE(), '%Y-%m-01')")->fetchColumn();
 $cats = db()->query('SELECT c.name, SUM(e.amount) s FROM expenses e JOIN categories c ON c.id=e.category_id

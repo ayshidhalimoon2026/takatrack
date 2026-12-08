@@ -2,6 +2,17 @@
 CREATE DATABASE IF NOT EXISTS takatrack CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE takatrack;
 
+CREATE TABLE IF NOT EXISTS users (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name       VARCHAR(100) NOT NULL,
+  email      VARCHAR(191) NOT NULL UNIQUE,
+  password   VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+INSERT IGNORE INTO users(name, email, password) VALUES
+('Demo User', 'ayshi.dhali.cse@ulab.edu.bd', '$2y$10$v8909L6Wl8fDh.ByBlT1LunAinv1DIlYAANCOzkaX6CqpOIwKAwvC');
+
 CREATE TABLE IF NOT EXISTS categories (
   id   INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(50) NOT NULL UNIQUE

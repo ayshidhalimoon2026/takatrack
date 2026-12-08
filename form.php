@@ -1,6 +1,7 @@
 <?php
 // One page handles both Create (no id) and Update (?id=)
 require 'config.php';
+require_login();
 $id = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
 $row = ['title'=>'','amount'=>'','category_id'=>'','spent_on'=>date('Y-m-d'),'note'=>''];
 

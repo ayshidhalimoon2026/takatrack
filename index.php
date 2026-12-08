@@ -1,5 +1,6 @@
 <?php
 require 'config.php';
+require_login();
 $m = db()->query("SELECT COALESCE(SUM(amount),0) s, COUNT(*) n FROM expenses
                   WHERE spent_on >= DATE_FORMAT(CURDATE(), '%Y-%m-01')")->fetch();
 $title = 'Home'; $page = 'home'; $hideTitle = true;

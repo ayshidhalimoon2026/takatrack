@@ -14,7 +14,13 @@ $nav = ['home' => ['Home', 'index.php'], 'dashboard' => ['Dashboard', 'dashboard
   <a class="brand" href="index.php">৳ TakaTrack</a>
   <nav aria-label="Main"><?php foreach ($nav as $k => [$label, $href]): ?>
     <a href="<?= $href ?>" <?= $page === $k ? 'class="on" aria-current="page"' : '' ?>><?= $label ?></a>
-  <?php endforeach; ?></nav>
+  <?php endforeach; ?>
+  <?php if (current_user()): ?>
+    <a class="nav-auth logout" href="logout.php">Logout</a>
+  <?php else: ?>
+    <a class="nav-auth" href="login.php">Login</a>
+  <?php endif; ?>
+  </nav>
 </div></header>
 <main class="wrap">
 <?php if (empty($hideTitle)): ?><h1><?= e($title ?? '') ?></h1><?php endif; ?>
